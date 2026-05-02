@@ -1,0 +1,2208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HapinessOS — Sukh Sadhana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Devanagari:wght@300;400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+  :root {
+    --saffron: #FF6B1A;
+    --saffron-light: #FFB38A;
+    --turmeric: #F5A623;
+    --leaf: #2D7D46;
+    --leaf-light: #4CAF70;
+    --sky: #1A6B8A;
+    --earth: #5C3D1E;
+    --cream: #FDF6EC;
+    --cream-dark: #F5E8D0;
+    --lotus: #D4537A;
+    --white: #FFFFFF;
+    --text-dark: #1A1208;
+    --text-mid: #4A3728;
+    --text-soft: #7A6858;
+    --shadow: rgba(26, 18, 8, 0.12);
+    --radius: 18px;
+    --radius-sm: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── DECORATIVE BACKGROUND ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 85% 15%, rgba(255,107,26,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 10% 80%, rgba(45,125,70,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 30% at 50% 50%, rgba(245,166,35,0.04) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── MANDALA WATERMARK ── */
+  .mandala-bg {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px;
+    height: 700px;
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 0;
+    animation: rotateMandala 120s linear infinite;
+  }
+
+  @keyframes rotateMandala {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(253, 246, 236, 0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,107,26,0.12);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-logo .logo-icon {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--saffron), var(--turmeric));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .nav-logo .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  .nav-logo .logo-sub {
+    font-size: 11px;
+    color: var(--saffron);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-mid);
+    text-decoration: none;
+    padding: 7px 14px;
+    border-radius: 8px;
+    transition: all 0.2s;
+  }
+
+  .nav-links a:hover { background: var(--cream-dark); color: var(--saffron); }
+
+  .nav-cta {
+    background: var(--saffron) !important;
+    color: white !important;
+    padding: 8px 18px !important;
+    border-radius: 10px !important;
+  }
+
+  .nav-cta:hover { background: var(--earth) !important; color: white !important; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 60px;
+    max-width: 1300px;
+    margin: 0 auto;
+    gap: 60px;
+  }
+
+  .hero-content { flex: 1; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,107,26,0.1);
+    border: 1px solid rgba(255,107,26,0.25);
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 13px;
+    color: var(--saffron);
+    font-weight: 600;
+    margin-bottom: 28px;
+    letter-spacing: 0.03em;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 5vw, 68px);
+    line-height: 1.1;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--saffron);
+  }
+
+  .hero-hindi {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 22px;
+    color: var(--text-soft);
+    font-weight: 300;
+    margin-bottom: 24px;
+  }
+
+  .hero p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--text-mid);
+    max-width: 520px;
+    margin-bottom: 36px;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--saffron), var(--turmeric));
+    color: white;
+    border: none;
+    padding: 15px 32px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(255,107,26,0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(255,107,26,0.4);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text-mid);
+    border: 1.5px solid var(--cream-dark);
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--saffron);
+    color: var(--saffron);
+  }
+
+  /* ── HERO VISUAL PANEL ── */
+  .hero-visual {
+    flex: 0 0 420px;
+    position: relative;
+  }
+
+  .hero-card-main {
+    background: white;
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 20px 60px var(--shadow);
+    position: relative;
+    z-index: 2;
+  }
+
+  .happiness-meter {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .meter-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-soft);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .meter-score {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 700;
+    color: var(--saffron);
+    line-height: 1;
+  }
+
+  .meter-sub { font-size: 13px; color: var(--text-soft); margin-top: 4px; }
+
+  .meter-bar-wrap {
+    background: var(--cream-dark);
+    border-radius: 8px;
+    height: 10px;
+    margin-top: 16px;
+    overflow: hidden;
+  }
+
+  .meter-bar {
+    height: 100%;
+    border-radius: 8px;
+    background: linear-gradient(90deg, var(--saffron), var(--turmeric));
+    width: 62%;
+    transition: width 1.5s ease;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .hero-stat {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .hero-stat .s-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--leaf);
+  }
+
+  .hero-stat .s-label {
+    font-size: 11px;
+    color: var(--text-soft);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  .floating-tag {
+    position: absolute;
+    background: white;
+    border-radius: 12px;
+    padding: 10px 14px;
+    box-shadow: 0 8px 24px var(--shadow);
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 3;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .floating-tag.t1 { top: -20px; right: -30px; color: var(--leaf); animation-delay: 0s; }
+  .floating-tag.t2 { bottom: -20px; left: -30px; color: var(--lotus); animation-delay: 2s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    position: relative;
+    z-index: 1;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--saffron);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 46px);
+    color: var(--text-dark);
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+
+  .section-desc {
+    font-size: 16px;
+    color: var(--text-soft);
+    max-width: 580px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* ── DIVIDER ── */
+  .wave-divider {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cream-dark) 20%, var(--cream-dark) 80%, transparent);
+    margin: 0 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── ACTIVITY COLUMNS GRID ── */
+  .activities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .activity-col {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 4px 20px var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .activity-col:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px var(--shadow);
+  }
+
+  .col-header {
+    padding: 24px 24px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .col-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .col-title { font-weight: 700; font-size: 16px; color: var(--text-dark); }
+  .col-subtitle { font-size: 12px; color: var(--text-soft); margin-top: 2px; }
+
+  .col-activities { padding: 0 24px 24px; display: flex; flex-direction: column; gap: 10px; }
+
+  .activity-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--cream);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1.5px solid transparent;
+  }
+
+  .activity-item:hover { border-color: var(--saffron-light); background: rgba(255,107,26,0.06); }
+
+  .activity-item.checked { border-color: var(--leaf); background: rgba(45,125,70,0.06); }
+
+  .activity-check {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 2px solid var(--cream-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .activity-item.checked .activity-check {
+    background: var(--leaf);
+    border-color: var(--leaf);
+    color: white;
+  }
+
+  .activity-info { flex: 1; }
+  .activity-name { font-size: 14px; font-weight: 500; color: var(--text-dark); }
+  .activity-time { font-size: 11px; color: var(--text-soft); }
+
+  .activity-pts {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--saffron);
+    background: rgba(255,107,26,0.1);
+    padding: 2px 8px;
+    border-radius: 20px;
+  }
+
+  /* Color themes per column */
+  .col-physical .col-icon { background: rgba(45,125,70,0.12); }
+  .col-social .col-icon { background: rgba(212,83,122,0.12); }
+  .col-mindful .col-icon { background: rgba(26,107,138,0.12); }
+  .col-skill .col-icon { background: rgba(245,166,35,0.12); }
+  .col-purpose .col-icon { background: rgba(255,107,26,0.12); }
+  .col-finance .col-icon { background: rgba(92,61,30,0.12); }
+
+  .col-physical { border-top: 4px solid var(--leaf); }
+  .col-social { border-top: 4px solid var(--lotus); }
+  .col-mindful { border-top: 4px solid var(--sky); }
+  .col-skill { border-top: 4px solid var(--turmeric); }
+  .col-purpose { border-top: 4px solid var(--saffron); }
+  .col-finance { border-top: 4px solid var(--earth); }
+
+  /* ── PERSONALIZED PLAN ── */
+  .plan-section {
+    background: linear-gradient(135deg, var(--text-dark) 0%, #2D1F0A 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 80px 40px;
+  }
+
+  .plan-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 50% 60% at 90% 50%, rgba(255,107,26,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 10% 20%, rgba(245,166,35,0.1) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .plan-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .plan-section .section-tag { color: var(--turmeric); }
+  .plan-section .section-title { color: white; }
+  .plan-section .section-desc { color: rgba(255,255,255,0.6); }
+
+  /* ── QUIZ STEPS ── */
+  .quiz-container {
+    max-width: 680px;
+    margin: 50px auto 0;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 40px;
+    backdrop-filter: blur(12px);
+  }
+
+  .quiz-step { display: none; }
+  .quiz-step.active { display: block; }
+
+  .quiz-progress {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 36px;
+  }
+
+  .quiz-progress-dot {
+    height: 4px;
+    flex: 1;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.15);
+    transition: background 0.3s;
+  }
+
+  .quiz-progress-dot.done { background: var(--saffron); }
+
+  .quiz-q {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: white;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .quiz-hint { font-size: 14px; color: rgba(255,255,255,0.5); margin-bottom: 28px; }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .quiz-opt {
+    background: rgba(255,255,255,0.07);
+    border: 1.5px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.85);
+    padding: 14px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 400;
+    text-align: left;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .quiz-opt:hover { background: rgba(255,107,26,0.15); border-color: var(--saffron); color: white; }
+  .quiz-opt.selected { background: rgba(255,107,26,0.2); border-color: var(--saffron); color: white; }
+
+  .quiz-opt-emoji { font-size: 20px; }
+
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 32px;
+  }
+
+  .btn-quiz-next {
+    background: var(--saffron);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-quiz-next:hover { background: var(--turmeric); }
+
+  .btn-quiz-back {
+    background: transparent;
+    color: rgba(255,255,255,0.5);
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 8px;
+  }
+
+  /* ── PERSONALIZED PLAN RESULT ── */
+  .plan-result { display: none; }
+
+  .plan-result.show { display: block; }
+
+  .plan-week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin-top: 40px;
+  }
+
+  .plan-day {
+    background: rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 14px 10px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+
+  .plan-day:hover { background: rgba(255,107,26,0.15); border-color: var(--saffron); }
+  .plan-day.today { border-color: var(--saffron); background: rgba(255,107,26,0.15); }
+
+  .plan-day-name { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.4); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+
+  .plan-day-tasks { display: flex; flex-direction: column; gap: 6px; }
+
+  .plan-task-dot {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .plan-task-label {
+    font-size: 10px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 2px;
+    line-height: 1.2;
+  }
+
+  /* ── DASHBOARD SECTION ── */
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    margin-top: 16px;
+  }
+
+  .dash-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: 0 4px 20px var(--shadow);
+  }
+
+  .dash-card-wide { grid-column: span 2; }
+
+  .dash-card h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ── STREAK TRACKER ── */
+  .streak-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .streak-cell {
+    aspect-ratio: 1;
+    border-radius: 6px;
+    background: var(--cream-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-soft);
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .streak-cell.done { background: var(--leaf); color: white; }
+  .streak-cell.partial { background: var(--saffron-light); color: white; }
+  .streak-cell.today { box-shadow: 0 0 0 2px var(--saffron); }
+
+  .streak-current {
+    text-align: center;
+    margin-top: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    color: var(--saffron);
+    line-height: 1;
+  }
+
+  .streak-current-label { font-size: 13px; color: var(--text-soft); text-align: center; margin-top: 4px; }
+
+  /* ── JOURNAL ── */
+  .journal-prompt {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 20px;
+    font-style: italic;
+    color: var(--text-mid);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+    border-left: 4px solid var(--saffron);
+  }
+
+  .journal-textarea {
+    width: 100%;
+    min-height: 120px;
+    background: var(--cream);
+    border: 1.5px solid var(--cream-dark);
+    border-radius: 12px;
+    padding: 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text-dark);
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .journal-textarea:focus { border-color: var(--saffron); }
+
+  /* ── PERMA CHART ── */
+  .perma-labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .perma-label {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  /* ── INDIA SPECIFIC ── */
+  .india-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .india-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: 0 4px 16px var(--shadow);
+    text-align: center;
+    transition: transform 0.25s;
+    cursor: pointer;
+  }
+
+  .india-card:hover { transform: translateY(-4px); }
+
+  .india-card .ic-emoji { font-size: 40px; margin-bottom: 12px; }
+  .india-card h4 { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
+  .india-card p { font-size: 12px; color: var(--text-soft); line-height: 1.5; }
+
+  .india-card .ic-hindi {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 13px;
+    color: var(--saffron);
+    margin-top: 6px;
+  }
+
+  /* ── LANGUAGE SWITCHER ── */
+  .lang-bar {
+    background: var(--cream-dark);
+    padding: 12px 40px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-soft);
+    overflow-x: auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .lang-btn {
+    background: white;
+    border: 1px solid var(--cream-dark);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .lang-btn:hover, .lang-btn.active { background: var(--saffron); color: white; border-color: var(--saffron); }
+
+  /* ── PRINCIPLES STRIP ── */
+  .principles {
+    display: flex;
+    gap: 0;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+  }
+
+  .principle {
+    flex: 1;
+    background: var(--text-dark);
+    padding: 40px 32px;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    transition: background 0.3s;
+  }
+
+  .principle:last-child { border-right: none; }
+  .principle:hover { background: #2D1F0A; }
+  .principle .p-icon { font-size: 32px; margin-bottom: 14px; }
+  .principle h4 { font-size: 15px; font-weight: 700; color: white; margin-bottom: 8px; }
+  .principle p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text-dark);
+    padding: 60px 40px 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.7;
+    margin-top: 14px;
+  }
+
+  .footer-col h5 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 16px;
+  }
+
+  .footer-col a {
+    display: block;
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--saffron); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .footer-bottom span { color: var(--saffron); }
+
+  /* ── NOTIFICATION BANNER ── */
+  .notif-banner {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: white;
+    border-radius: 16px;
+    padding: 20px 24px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.15);
+    max-width: 340px;
+    z-index: 200;
+    display: none;
+    animation: slideUp 0.4s ease;
+    border-left: 4px solid var(--leaf);
+  }
+
+  .notif-banner.show { display: block; }
+
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .notif-title { font-weight: 700; font-size: 15px; color: var(--text-dark); margin-bottom: 6px; }
+  .notif-body { font-size: 13px; color: var(--text-soft); line-height: 1.6; }
+  .notif-close {
+    position: absolute;
+    top: 12px; right: 14px;
+    background: none; border: none;
+    color: var(--text-soft); font-size: 18px; cursor: pointer;
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    top: 90px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: var(--leaf);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s;
+    z-index: 300;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ── RESPONSIVENESS ── */
+  @media (max-width: 1100px) {
+    .activities-grid { grid-template-columns: repeat(2, 1fr); }
+    .india-grid { grid-template-columns: repeat(2, 1fr); }
+    .dashboard-grid { grid-template-columns: 1fr 1fr; }
+    .dash-card-wide { grid-column: span 2; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .plan-week-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { flex-direction: column; padding: 40px 24px 60px; gap: 40px; min-height: auto; }
+    .hero-visual { flex: none; width: 100%; }
+    .section { padding: 60px 24px; }
+    .activities-grid { grid-template-columns: 1fr; }
+    .india-grid { grid-template-columns: 1fr 1fr; }
+    .dashboard-grid { grid-template-columns: 1fr; }
+    .dash-card-wide { grid-column: span 1; }
+    .plan-section { padding: 60px 24px; }
+    .principles { flex-direction: column; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .plan-week-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Mandala SVG BG -->
+<svg class="mandala-bg" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="250" cy="250" r="240" stroke="#FF6B1A" stroke-width="1"/>
+  <circle cx="250" cy="250" r="200" stroke="#FF6B1A" stroke-width="0.5"/>
+  <circle cx="250" cy="250" r="160" stroke="#FF6B1A" stroke-width="1"/>
+  <circle cx="250" cy="250" r="120" stroke="#FF6B1A" stroke-width="0.5"/>
+  <circle cx="250" cy="250" r="80" stroke="#FF6B1A" stroke-width="1"/>
+  <circle cx="250" cy="250" r="40" stroke="#FF6B1A" stroke-width="0.5"/>
+  <line x1="250" y1="10" x2="250" y2="490" stroke="#FF6B1A" stroke-width="0.5"/>
+  <line x1="10" y1="250" x2="490" y2="250" stroke="#FF6B1A" stroke-width="0.5"/>
+  <line x1="80" y1="80" x2="420" y2="420" stroke="#FF6B1A" stroke-width="0.5"/>
+  <line x1="420" y1="80" x2="80" y2="420" stroke="#FF6B1A" stroke-width="0.5"/>
+  <line x1="10" y1="170" x2="490" y2="330" stroke="#FF6B1A" stroke-width="0.3"/>
+  <line x1="170" y1="10" x2="330" y2="490" stroke="#FF6B1A" stroke-width="0.3"/>
+  <line x1="490" y1="170" x2="10" y2="330" stroke="#FF6B1A" stroke-width="0.3"/>
+  <line x1="330" y1="10" x2="170" y2="490" stroke="#FF6B1A" stroke-width="0.3"/>
+  <polygon points="250,30 290,210 470,250 290,290 250,470 210,290 30,250 210,210" stroke="#FF6B1A" stroke-width="0.5" fill="none"/>
+  <polygon points="250,130 270,220 360,250 270,280 250,370 230,280 140,250 230,220" stroke="#FF6B1A" stroke-width="0.7" fill="none"/>
+</svg>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">🌸</div>
+    <div>
+      <div class="logo-text">HapinessOS</div>
+      <div class="logo-sub">Sukh Sadhana</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#activities">Activities</a></li>
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="#journal">Journal</a></li>
+    <li><a href="#india">Indian Practices</a></li>
+    <li><a href="#plan" class="nav-cta">Get My Plan</a></li>
+  </ul>
+</nav>
+
+<!-- ── LANGUAGE BAR ── -->
+<div class="lang-bar">
+  🌐 Choose language:
+  <button class="lang-btn active" onclick="setLang('en')">English</button>
+  <button class="lang-btn" onclick="setLang('hi')">हिन्दी</button>
+  <button class="lang-btn" onclick="setLang('ta')">தமிழ்</button>
+  <button class="lang-btn" onclick="setLang('te')">తెలుగు</button>
+  <button class="lang-btn" onclick="setLang('bn')">বাংলা</button>
+  <button class="lang-btn" onclick="setLang('mr')">मराठी</button>
+  <button class="lang-btn" onclick="setLang('gu')">ગુજરાતી</button>
+</div>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      🇮🇳 India's Long-term Happiness Platform
+    </div>
+    <h1>Real <em>Sukh</em>,<br>Not Instant Dopamine</h1>
+    <div class="hero-hindi">असली सुख — धीरे-धीरे, गहरा और टिकाऊ</div>
+    <p>
+      India ranks 118th on the World Happiness Index. HapinessOS helps you build genuine, lasting wellbeing — rooted in science, Indian philosophy, and real daily actions. Not shortcuts.
+    </p>
+    <div class="hero-actions">
+      <a href="#plan" class="btn-primary">🌱 Start My Journey</a>
+      <a href="#activities" class="btn-secondary">Explore Activities →</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="floating-tag t1">🌿 7-day streak active!</div>
+    <div class="floating-tag t2">✨ Meditation completed</div>
+    <div class="hero-card-main">
+      <div class="happiness-meter">
+        <div class="meter-label">Your Happiness Score</div>
+        <div class="meter-score" id="heroScore">62</div>
+        <div class="meter-sub">↑ +8 from last month</div>
+        <div class="meter-bar-wrap">
+          <div class="meter-bar" id="meterBar"></div>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="s-val">14</div>
+          <div class="s-label">Days Active</div>
+        </div>
+        <div class="hero-stat">
+          <div class="s-val">6</div>
+          <div class="s-label">Activities Today</div>
+        </div>
+        <div class="hero-stat">
+          <div class="s-val">3</div>
+          <div class="s-label">Week Streak</div>
+        </div>
+        <div class="hero-stat">
+          <div class="s-val">127</div>
+          <div class="s-label">Points Earned</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PRINCIPLES STRIP ── -->
+<div class="principles">
+  <div class="principle">
+    <div class="p-icon">⏳</div>
+    <h4>Delayed Rewards</h4>
+    <p>Progress visible weekly, not instantly. Real growth takes time.</p>
+  </div>
+  <div class="principle">
+    <div class="p-icon">📵</div>
+    <h4>Minimal Notifications</h4>
+    <p>Optional weekly summary only. We respect your attention.</p>
+  </div>
+  <div class="principle">
+    <div class="p-icon">🌍</div>
+    <h4>Real-world First</h4>
+    <p>All activities require offline engagement. Life happens outside screens.</p>
+  </div>
+  <div class="principle">
+    <div class="p-icon">🚫📊</div>
+    <h4>No Social Comparison</h4>
+    <p>Personal growth only. Your journey is uniquely yours.</p>
+  </div>
+  <div class="principle">
+    <div class="p-icon">🆓</div>
+    <h4>Free & Accessible</h4>
+    <p>Low-cost, high-impact activities for every Indian household.</p>
+  </div>
+</div>
+
+<div class="wave-divider" style="margin-top: 0;"></div>
+
+<!-- ── ACTIVITY CATEGORIES ── -->
+<div class="section" id="activities">
+  <div class="section-header">
+    <div class="section-tag">Research-backed Categories</div>
+    <h2 class="section-title">Your Happiness Toolkit</h2>
+    <p class="section-desc">Six pillars of long-term wellbeing, grounded in the PERMA model, Blue Zones research, and Indian philosophical traditions.</p>
+  </div>
+
+  <div class="activities-grid">
+
+    <!-- PHYSICAL -->
+    <div class="activity-col col-physical">
+      <div class="col-header">
+        <div class="col-icon">🧘</div>
+        <div>
+          <div class="col-title">Physical Wellness</div>
+          <div class="col-subtitle">Sharirik Swasthya • शारीरिक स्वास्थ्य</div>
+        </div>
+      </div>
+      <div class="col-activities">
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Morning Yoga (Surya Namaskar)</div>
+            <div class="activity-time">20–30 min • Daily</div>
+          </div>
+          <div class="activity-pts">+15</div>
+        </div>
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Nature Walk / Park Visit</div>
+            <div class="activity-time">30–45 min • 4× week</div>
+          </div>
+          <div class="activity-pts">+10</div>
+        </div>
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Pranayama (Breathing)</div>
+            <div class="activity-time">15 min • Daily</div>
+          </div>
+          <div class="activity-pts">+12</div>
+        </div>
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Home Exercise Routine</div>
+            <div class="activity-time">25 min • 3× week</div>
+          </div>
+          <div class="activity-pts">+10</div>
+        </div>
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Sleep Hygiene (Consistent time)</div>
+            <div class="activity-time">7–8 hours • Nightly</div>
+          </div>
+          <div class="activity-pts">+8</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOCIAL -->
+    <div class="activity-col col-social">
+      <div class="col-header">
+        <div class="col-icon">🤝</div>
+        <div>
+          <div class="col-title">Social Connection</div>
+          <div class="col-subtitle">Samajik Bandhan • सामाजिक बंधन</div>
+        </div>
+      </div>
+      <div class="col-activities">
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Family Meal Together</div>
+            <div class="activity-time">30 min • Daily</div>
+          </div>
+          <div class="activity-pts">+12</div>
+        </div>
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Gratitude to Someone You Love</div>
+            <div class="activity-time">5 min • Daily</div>
+          </div>
+          <div class="activity-pts">+10</div>
+        </div>
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Community Service / Seva</div>
+            <div class="activity-time">1–2 hr • Weekly</div>
+          </div>
+          <div class="activity-pts">+20</div>
+        </div>
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Help a Neighbor / Elder</div>
+            <div class="activity-time">As needed</div>
+          </div>
+          <div class="activity-pts">+15</div>
+        </div>
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Write 3 Gratitudes in Journal</div>
+            <div class="activity-time">10 min • Daily</div>
+          </div>
+          <div class="activity-pts">+8</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MINDFULNESS -->
+    <div class="activity-col col-mindful">
+      <div class="col-header">
+        <div class="col-icon">🧠</div>
+        <div>
+          <div class="col-title">Mindfulness</div>
+          <div class="col-subtitle">Dhyan • ध्यान</div>
+        </div>
+      </div>
+      <div class="col-activities">
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Vipassana / Silent Meditation</div>
+            <div class="activity-time">15–20 min • Daily</div>
+          </div>
+          <div class="activity-pts">+18</div>
+        </div>
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Mindful Eating (No screen meals)</div>
+            <div class="activity-time">Each meal</div>
+          </div>
+          <div class="activity-pts">+8</div>
+        </div>
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Evening Self-reflection (5 min)</div>
+            <div class="activity-time">5 min • Nightly</div>
+          </div>
+          <div class="activity-pts">+7</div>
+        </div>
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Digital Detox (1 hour)</div>
+            <div class="activity-time">1 hr • Daily</div>
+          </div>
+          <div class="activity-pts">+10</div>
+        </div>
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Body Scan Relaxation</div>
+            <div class="activity-time">10 min • Weekly</div>
+          </div>
+          <div class="activity-pts">+9</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SKILL -->
+    <div class="activity-col col-skill">
+      <div class="col-header">
+        <div class="col-icon">📚</div>
+        <div>
+          <div class="col-title">Skill Development</div>
+          <div class="col-subtitle">Kaushal Vikas • कौशल विकास</div>
+        </div>
+      </div>
+      <div class="col-activities">
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Read a Book (non-fiction)</div>
+            <div class="activity-time">30 min • Daily</div>
+          </div>
+          <div class="activity-pts">+10</div>
+        </div>
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Learn a New Language / Skill</div>
+            <div class="activity-time">20 min • Daily</div>
+          </div>
+          <div class="activity-pts">+12</div>
+        </div>
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Creative Hobby (Art/Music/Craft)</div>
+            <div class="activity-time">30 min • 3× week</div>
+          </div>
+          <div class="activity-pts">+12</div>
+        </div>
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Cook a New Healthy Recipe</div>
+            <div class="activity-time">45 min • Weekly</div>
+          </div>
+          <div class="activity-pts">+8</div>
+        </div>
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Teach or Share Knowledge</div>
+            <div class="activity-time">30 min • Weekly</div>
+          </div>
+          <div class="activity-pts">+14</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PURPOSE -->
+    <div class="activity-col col-purpose">
+      <div class="col-header">
+        <div class="col-icon">🌟</div>
+        <div>
+          <div class="col-title">Purpose & Meaning</div>
+          <div class="col-subtitle">Jeevan Lakshya • जीवन लक्ष्य</div>
+        </div>
+      </div>
+      <div class="col-activities">
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Volunteer at Local NGO</div>
+            <div class="activity-time">2 hrs • Monthly</div>
+          </div>
+          <div class="activity-pts">+25</div>
+        </div>
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Set & Review Monthly Goals</div>
+            <div class="activity-time">20 min • Monthly</div>
+          </div>
+          <div class="activity-pts">+15</div>
+        </div>
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Plant & Care for a Plant</div>
+            <div class="activity-time">10 min • Daily</div>
+          </div>
+          <div class="activity-pts">+6</div>
+        </div>
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Mentor a Student / Junior</div>
+            <div class="activity-time">1 hr • Weekly</div>
+          </div>
+          <div class="activity-pts">+20</div>
+        </div>
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Write Your Life Purpose Statement</div>
+            <div class="activity-time">Once (revisit monthly)</div>
+          </div>
+          <div class="activity-pts">+30</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FINANCIAL -->
+    <div class="activity-col col-finance">
+      <div class="col-header">
+        <div class="col-icon">💰</div>
+        <div>
+          <div class="col-title">Financial Wellness</div>
+          <div class="col-subtitle">Arthik Swasthya • आर्थिक स्वास्थ्य</div>
+        </div>
+      </div>
+      <div class="col-activities">
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Track Daily Expenses (10 min)</div>
+            <div class="activity-time">10 min • Daily</div>
+          </div>
+          <div class="activity-pts">+8</div>
+        </div>
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Save ₹X in Emergency Fund</div>
+            <div class="activity-time">Monthly target</div>
+          </div>
+          <div class="activity-pts">+20</div>
+        </div>
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Review Monthly Budget</div>
+            <div class="activity-time">30 min • Monthly</div>
+          </div>
+          <div class="activity-pts">+12</div>
+        </div>
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Give to Charity / Daan</div>
+            <div class="activity-time">Any amount • Monthly</div>
+          </div>
+          <div class="activity-pts">+15</div>
+        </div>
+        <div class="activity-item" onclick="toggleActivity(this)">
+          <div class="activity-check">✓</div>
+          <div class="activity-info">
+            <div class="activity-name">Learn About Personal Finance</div>
+            <div class="activity-time">20 min • Weekly</div>
+          </div>
+          <div class="activity-pts">+10</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="wave-divider"></div>
+
+<!-- ── PROGRESS DASHBOARD ── -->
+<div class="section" id="dashboard">
+  <div class="section-header">
+    <div class="section-tag">Your Progress</div>
+    <h2 class="section-title">Happiness Dashboard</h2>
+    <p class="section-desc">Weekly metrics, not daily dopamine. Watch your wellbeing grow with intention.</p>
+  </div>
+
+  <div class="dashboard-grid">
+
+    <!-- PERMA Chart -->
+    <div class="dash-card dash-card-wide">
+      <h3>📊 PERMA Wellbeing Model — This Week</h3>
+      <canvas id="permaChart" height="200"></canvas>
+      <div class="perma-labels" style="margin-top:20px;">
+        <span class="perma-label" style="background:rgba(255,107,26,0.12);color:var(--saffron)">P — Positive Emotions</span>
+        <span class="perma-label" style="background:rgba(45,125,70,0.12);color:var(--leaf)">E — Engagement</span>
+        <span class="perma-label" style="background:rgba(26,107,138,0.12);color:var(--sky)">R — Relationships</span>
+        <span class="perma-label" style="background:rgba(245,166,35,0.12);color:var(--turmeric)">M — Meaning</span>
+        <span class="perma-label" style="background:rgba(212,83,122,0.12);color:var(--lotus)">A — Achievement</span>
+      </div>
+    </div>
+
+    <!-- Streak Tracker -->
+    <div class="dash-card">
+      <h3>🔥 Consistency Streak</h3>
+      <div class="streak-grid" id="streakGrid"></div>
+      <div class="streak-current" id="streakCount">14</div>
+      <div class="streak-current-label">days of meaningful action</div>
+    </div>
+
+    <!-- Happiness Over Time -->
+    <div class="dash-card dash-card-wide">
+      <h3>📈 Happiness Score — 8 Weeks</h3>
+      <canvas id="happinessChart" height="180"></canvas>
+    </div>
+
+    <!-- Activity Points -->
+    <div class="dash-card">
+      <h3>🌱 Points This Month</h3>
+      <canvas id="categoryChart" height="200"></canvas>
+    </div>
+
+  </div>
+</div>
+
+<div class="wave-divider"></div>
+
+<!-- ── REFLECTION JOURNAL ── -->
+<div class="section" id="journal">
+  <div class="section-header">
+    <div class="section-tag">Weekly Reflection</div>
+    <h2 class="section-title">Your Inner Space</h2>
+    <p class="section-desc">No likes, no audience. Just you and your thoughts. This journal is yours alone.</p>
+  </div>
+
+  <div style="max-width: 760px; margin: 0 auto;">
+    <div class="journal-prompt" id="journalPrompt">
+      "What is one small act of kindness you did this week that went unnoticed? How did it feel?"
+    </div>
+    <textarea class="journal-textarea" placeholder="Write freely here... your words are private and safe." id="journalText"></textarea>
+    <div style="display:flex; gap:12px; margin-top: 16px; flex-wrap: wrap;">
+      <button class="btn-primary" onclick="saveJournal()">💾 Save Entry</button>
+      <button class="btn-secondary" onclick="newPrompt()">🎲 New Prompt</button>
+      <button class="btn-secondary" onclick="downloadJournal()">📥 Export as PDF</button>
+    </div>
+    <div style="margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap;" id="pastEntries"></div>
+  </div>
+</div>
+
+<div class="wave-divider"></div>
+
+<!-- ── INDIAN PRACTICES ── -->
+<div class="section" id="india">
+  <div class="section-header">
+    <div class="section-tag">Indian Traditions</div>
+    <h2 class="section-title">Roots of Happiness</h2>
+    <p class="section-desc">Ancient Indian wisdom that modern science now confirms — no app can replace these timeless practices.</p>
+  </div>
+
+  <div class="india-grid">
+    <div class="india-card">
+      <div class="ic-emoji">🌅</div>
+      <h4>Brahma Muhurta</h4>
+      <p>Wake at 4–6 AM for clarity, creativity, and calm before the world wakes.</p>
+      <div class="ic-hindi">ब्रह्म मुहूर्त</div>
+    </div>
+    <div class="india-card">
+      <div class="ic-emoji">🙏</div>
+      <h4>Seva (Service)</h4>
+      <p>Selfless service to others is proven to increase oxytocin and life satisfaction.</p>
+      <div class="ic-hindi">सेवा</div>
+    </div>
+    <div class="india-card">
+      <div class="ic-emoji">🎵</div>
+      <h4>Satsang</h4>
+      <p>Being in community with like-minded, positive people elevates your mental state.</p>
+      <div class="ic-hindi">सत्संग</div>
+    </div>
+    <div class="india-card">
+      <div class="ic-emoji">🌿</div>
+      <h4>Ayurvedic Routines</h4>
+      <p>Daily Dinacharya — oil pulling, tongue scraping, warm water — builds stability.</p>
+      <div class="ic-hindi">दिनचर्या</div>
+    </div>
+    <div class="india-card">
+      <div class="ic-emoji">📿</div>
+      <h4>Mantra Recitation</h4>
+      <p>Even 5 minutes of mantra chanting reduces cortisol and anchors the mind.</p>
+      <div class="ic-hindi">मंत्र जप</div>
+    </div>
+    <div class="india-card">
+      <div class="ic-emoji">🍃</div>
+      <h4>Forest / Nature Immersion</h4>
+      <p>Spend time in nature (Vanaprastha concept) — proven to reduce anxiety by 30%.</p>
+      <div class="ic-hindi">वनप्रस्थ</div>
+    </div>
+    <div class="india-card">
+      <div class="ic-emoji">🤲</div>
+      <h4>Daan (Giving)</h4>
+      <p>Giving without expectation activates the brain's reward centers more than receiving.</p>
+      <div class="ic-hindi">दान</div>
+    </div>
+    <div class="india-card">
+      <div class="ic-emoji">🏡</div>
+      <h4>Joint Family Bonds</h4>
+      <p>Research shows multi-generational households correlate with higher wellbeing scores.</p>
+      <div class="ic-hindi">संयुक्त परिवार</div>
+    </div>
+  </div>
+</div>
+
+<div class="wave-divider"></div>
+
+<!-- ── PERSONALIZED PLAN ── -->
+<div class="plan-section" id="plan">
+  <div class="plan-inner">
+    <div class="section-header">
+      <div class="section-tag">Personalized for You</div>
+      <h2 class="section-title">Your Custom Happiness Plan</h2>
+      <p class="section-desc">Answer 5 quick questions. We'll build a realistic weekly plan that fits your life — no paid subscriptions, no gimmicks.</p>
+    </div>
+
+    <!-- QUIZ FORM -->
+    <div class="quiz-container" id="quizContainer">
+      <div class="quiz-progress" id="quizProgress">
+        <div class="quiz-progress-dot done" id="dot0"></div>
+        <div class="quiz-progress-dot" id="dot1"></div>
+        <div class="quiz-progress-dot" id="dot2"></div>
+        <div class="quiz-progress-dot" id="dot3"></div>
+        <div class="quiz-progress-dot" id="dot4"></div>
+      </div>
+
+      <!-- Step 1 -->
+      <div class="quiz-step active" id="step0">
+        <div class="quiz-q">How would you rate your happiness right now?</div>
+        <div class="quiz-hint">Be honest — this is for you alone.</div>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="selectOpt(this, 0)"><span class="quiz-opt-emoji">😔</span> Pretty low — I struggle most days</button>
+          <button class="quiz-opt" onclick="selectOpt(this, 0)"><span class="quiz-opt-emoji">😐</span> Average — neither happy nor unhappy</button>
+          <button class="quiz-opt" onclick="selectOpt(this, 0)"><span class="quiz-opt-emoji">🙂</span> Okay — some good days, some bad</button>
+          <button class="quiz-opt" onclick="selectOpt(this, 0)"><span class="quiz-opt-emoji">😊</span> Generally good — want to go further</button>
+        </div>
+        <div class="quiz-nav">
+          <div></div>
+          <button class="btn-quiz-next" onclick="nextStep(1)">Next →</button>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="quiz-step" id="step1">
+        <div class="quiz-q">How much free time do you have daily?</div>
+        <div class="quiz-hint">Be realistic — consistency beats perfection.</div>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="selectOpt(this, 1)"><span class="quiz-opt-emoji">⏱️</span> Less than 30 minutes</button>
+          <button class="quiz-opt" onclick="selectOpt(this, 1)"><span class="quiz-opt-emoji">🕐</span> 30–60 minutes</button>
+          <button class="quiz-opt" onclick="selectOpt(this, 1)"><span class="quiz-opt-emoji">🕑</span> 1–2 hours</button>
+          <button class="quiz-opt" onclick="selectOpt(this, 1)"><span class="quiz-opt-emoji">🕒</span> More than 2 hours</button>
+        </div>
+        <div class="quiz-nav">
+          <button class="btn-quiz-back" onclick="prevStep(0)">← Back</button>
+          <button class="btn-quiz-next" onclick="nextStep(2)">Next →</button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="quiz-step" id="step2">
+        <div class="quiz-q">Which area feels most lacking in your life?</div>
+        <div class="quiz-hint">Choose the one that feels most true.</div>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="selectOpt(this, 2)"><span class="quiz-opt-emoji">💪</span> Physical health & energy</button>
+          <button class="quiz-opt" onclick="selectOpt(this, 2)"><span class="quiz-opt-emoji">❤️</span> Relationships & connection</button>
+          <button class="quiz-opt" onclick="selectOpt(this, 2)"><span class="quiz-opt-emoji">🧘</span> Peace of mind & stress</button>
+          <button class="quiz-opt" onclick="selectOpt(this, 2)"><span class="quiz-opt-emoji">🎯</span> Sense of purpose or direction</button>
+          <button class="quiz-opt" onclick="selectOpt(this, 2)"><span class="quiz-opt-emoji">💸</span> Financial security & confidence</button>
+        </div>
+        <div class="quiz-nav">
+          <button class="btn-quiz-back" onclick="prevStep(1)">← Back</button>
+          <button class="btn-quiz-next" onclick="nextStep(3)">Next →</button>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="quiz-step" id="step3">
+        <div class="quiz-q">What's your living situation?</div>
+        <div class="quiz-hint">This helps us suggest culturally fitting activities.</div>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="selectOpt(this, 3)"><span class="quiz-opt-emoji">🏠</span> With family (parents/spouse/children)</button>
+          <button class="quiz-opt" onclick="selectOpt(this, 3)"><span class="quiz-opt-emoji">🏢</span> Alone or with roommates (city)</button>
+          <button class="quiz-opt" onclick="selectOpt(this, 3)"><span class="quiz-opt-emoji">🌾</span> In a town or village</button>
+          <button class="quiz-opt" onclick="selectOpt(this, 3)"><span class="quiz-opt-emoji">🏘️</span> In a joint family setup</button>
+        </div>
+        <div class="quiz-nav">
+          <button class="btn-quiz-back" onclick="prevStep(2)">← Back</button>
+          <button class="btn-quiz-next" onclick="nextStep(4)">Next →</button>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="quiz-step" id="step4">
+        <div class="quiz-q">When are you most willing to invest in yourself?</div>
+        <div class="quiz-hint">There's no wrong answer — just what works for you.</div>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="selectOpt(this, 4)"><span class="quiz-opt-emoji">🌄</span> Early morning (5–8 AM)</button>
+          <button class="quiz-opt" onclick="selectOpt(this, 4)"><span class="quiz-opt-emoji">☀️</span> Midday / lunch break</button>
+          <button class="quiz-opt" onclick="selectOpt(this, 4)"><span class="quiz-opt-emoji">🌆</span> Evening (5–8 PM)</button>
+          <button class="quiz-opt" onclick="selectOpt(this, 4)"><span class="quiz-opt-emoji">🌙</span> Night time (after 9 PM)</button>
+        </div>
+        <div class="quiz-nav">
+          <button class="btn-quiz-back" onclick="prevStep(3)">← Back</button>
+          <button class="btn-quiz-next" onclick="generatePlan()">✨ Generate My Plan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLAN RESULT -->
+    <div class="plan-result" id="planResult">
+      <div style="text-align:center; margin-bottom: 40px;">
+        <div style="font-size: 48px; margin-bottom: 12px;">🌱</div>
+        <h3 style="font-family:'Playfair Display',serif; font-size:28px; color:white; margin-bottom: 8px;">Your 7-Day Happiness Plan</h3>
+        <p style="color:rgba(255,255,255,0.5); font-size: 15px;">Consistent, meaningful, and free. Start anywhere.</p>
+      </div>
+
+      <div class="plan-week-grid" id="weekPlan"></div>
+
+      <div style="display:flex; gap:14px; justify-content:center; margin-top: 40px; flex-wrap:wrap;">
+        <button class="btn-primary" onclick="downloadPlan()">📥 Download Plan PDF</button>
+        <button class="btn-secondary" style="border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.7);" onclick="restartQuiz()">↺ Redo Quiz</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:0">
+          <div class="logo-icon">🌸</div>
+          <div>
+            <div class="logo-text" style="color:white">HapinessOS</div>
+            <div class="logo-sub">Sukh Sadhana</div>
+          </div>
+        </div>
+        <p>Built for India. Rooted in wisdom. Oriented toward genuine, lasting wellbeing for every citizen — regardless of income or location.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Platform</h5>
+        <a href="#activities">Activities</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#journal">Journal</a>
+        <a href="#plan">My Plan</a>
+      </div>
+      <div class="footer-col">
+        <h5>Practices</h5>
+        <a href="#india">Indian Traditions</a>
+        <a href="#">PERMA Model</a>
+        <a href="#">Blue Zones Research</a>
+        <a href="#">Yoga & Pranayama</a>
+      </div>
+      <div class="footer-col">
+        <h5>More</h5>
+        <a href="#">About the Project</a>
+        <a href="#">Research Sources</a>
+        <a href="#">Contribute / Volunteer</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2025 HapinessOS · Made with ❤️ in India · <span>Open Source</span></div>
+      <div>Raising India's Happiness Index — one day at a time</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── NOTIFICATION BANNER ── -->
+<div class="notif-banner" id="notifBanner">
+  <button class="notif-close" onclick="closeNotif()">✕</button>
+  <div class="notif-title">🌿 Weekly Reflection Time</div>
+  <div class="notif-body">It's Sunday. A quiet moment to review your week and plan the next one with intention.</div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ════════════════════════════════════════════════════════
+//  HapinessOS — Live Data Engine (localStorage)
+//  Everything starts at ZERO. Data grows as you tick.
+// ════════════════════════════════════════════════════════
+
+const CATEGORY_MAP = {
+  physical: 'Engagement', social: 'Relationships', mindful: 'Positive Emotions',
+  skill: 'Achievement', purpose: 'Meaning', finance: 'Achievement'
+};
+
+// ── STORAGE HELPERS ──
+function todayKey() { return new Date().toISOString().slice(0,10); }
+function loadData() { try { return JSON.parse(localStorage.getItem('hapinessOS_data') || '{}'); } catch(e) { return {}; } }
+function saveData(data) { localStorage.setItem('hapinessOS_data', JSON.stringify(data)); }
+
+// ── ASSIGN IDs TO ACTIVITY ITEMS ──
+function assignActivityIds() {
+  document.querySelectorAll('.activity-col').forEach(col => {
+    const cat = [...col.classList].find(c => c.startsWith('col-') && c !== 'activity-col').replace('col-','');
+    col.querySelectorAll('.activity-item').forEach((item, idx) => {
+      item.dataset.id = cat + '-' + idx;
+      item.dataset.cat = cat;
+    });
+  });
+}
+
+// ── RESTORE TODAY'S TICKS ──
+function restoreTodayTicks() {
+  const todayData = (loadData()[todayKey()] || {});
+  document.querySelectorAll('.activity-item').forEach(item => {
+    if (todayData[item.dataset.id]) item.classList.add('checked');
+  });
+}
+
+// ── ACTIVITY TOGGLE ──
+function toggleActivity(el) {
+  const id = el.dataset.id;
+  const pts = parseInt(el.querySelector('.activity-pts').textContent.replace('+',''));
+  const data = loadData();
+  const today = todayKey();
+  if (!data[today]) data[today] = {};
+  el.classList.toggle('checked');
+  if (el.classList.contains('checked')) {
+    data[today][id] = true;
+    showToast('✅ Logged! +' + pts + ' happiness points');
+  } else {
+    delete data[today][id];
+    showToast('↩ Activity removed');
+  }
+  saveData(data);
+  refreshAllStats();
+}
+
+// ── POINTS MAP ──
+function getPtMap() {
+  const map = {};
+  document.querySelectorAll('.activity-item').forEach(item => {
+    map[item.dataset.id] = parseInt(item.querySelector('.activity-pts').textContent.replace('+','')) || 5;
+  });
+  return map;
+}
+
+// ── COMPUTE ALL STATS ──
+function computeStats() {
+  const data = loadData();
+  const today = todayKey();
+  const ptMap = getPtMap();
+  const now = new Date();
+  const dow = now.getDay();
+
+  const catPoints = { physical:0, social:0, mindful:0, skill:0, purpose:0, finance:0 };
+  const permaThis = { 'Positive Emotions':0, 'Engagement':0, 'Relationships':0, 'Meaning':0, 'Achievement':0 };
+  const dailyScores = {};
+  let todayCount = 0, totalPoints = 0;
+
+  const mondayOffset = dow === 0 ? -6 : 1 - dow;
+  const weekStart = new Date(now);
+  weekStart.setDate(now.getDate() + mondayOffset);
+  weekStart.setHours(0,0,0,0);
+
+  Object.entries(data).forEach(([date, acts]) => {
+    const d = new Date(date + 'T00:00:00');
+    const pts = Object.keys(acts).reduce((s, id) => s + (ptMap[id] || 5), 0);
+    dailyScores[date] = pts;
+    totalPoints += pts;
+    Object.keys(acts).forEach(id => {
+      const cat = id.split('-')[0];
+      if (catPoints[cat] !== undefined) catPoints[cat] += ptMap[id] || 5;
+      if (d >= weekStart) {
+        const dim = CATEGORY_MAP[cat];
+        if (dim) permaThis[dim] += ptMap[id] || 5;
+      }
+    });
+    if (date === today) todayCount = Object.keys(acts).length;
+  });
+
+  // Streak
+  let streak = 0;
+  const check = new Date(); check.setHours(0,0,0,0);
+  if (!data[today] || Object.keys(data[today]).length === 0) check.setDate(check.getDate()-1);
+  while(true) {
+    const key = check.toISOString().slice(0,10);
+    if (data[key] && Object.keys(data[key]).length > 0) { streak++; check.setDate(check.getDate()-1); }
+    else break;
+  }
+
+  const daysActive = Object.keys(data).filter(d => Object.keys(data[d]).length > 0).length;
+  const maxPossible = Math.max(1, daysActive * 120);
+  const displayScore = daysActive === 0 ? 0 : Math.min(100, Math.max(5, Math.round((totalPoints / maxPossible) * 100)));
+
+  const maxP = Math.max(...Object.values(permaThis), 1);
+  const permaScaled = {};
+  Object.keys(permaThis).forEach(k => { permaScaled[k] = Math.min(100, Math.round((permaThis[k] / maxP) * 90)); });
+
+  // Weekly scores (last 8 weeks)
+  const weeklyScores = [], weekLabels = [];
+  for (let w = 7; w >= 0; w--) {
+    const wStart = new Date(now); wStart.setDate(now.getDate() - w*7 - dow + 1); wStart.setHours(0,0,0,0);
+    const wEnd = new Date(wStart); wEnd.setDate(wStart.getDate()+6); wEnd.setHours(23,59,59,999);
+    let wPts = 0;
+    Object.entries(dailyScores).forEach(([date, pts]) => {
+      const d = new Date(date + 'T00:00:00');
+      if (d >= wStart && d <= wEnd) wPts += pts;
+    });
+    weeklyScores.push(wPts);
+    weekLabels.push('W' + (8-w));
+  }
+
+  // Last 28 days for streak grid
+  const last28 = [];
+  for (let i = 27; i >= 0; i--) {
+    const d = new Date(now); d.setDate(now.getDate()-i); d.setHours(0,0,0,0);
+    const key = d.toISOString().slice(0,10);
+    last28.push({ key, count: data[key] ? Object.keys(data[key]).length : 0, isToday: key === today });
+  }
+
+  return { catPoints, permaScaled, weeklyScores, weekLabels, streak, daysActive, todayCount, totalPoints, displayScore, last28 };
+}
+
+// ── CHARTS ──
+let permaChart, hapChart, catChart;
+
+function initCharts() {
+  permaChart = new Chart(document.getElementById('permaChart').getContext('2d'), {
+    type: 'radar',
+    data: {
+      labels: ['Positive Emotions', 'Engagement', 'Relationships', 'Meaning', 'Achievement'],
+      datasets: [{ label: 'This Week', data: [0,0,0,0,0], fill: true,
+        backgroundColor: 'rgba(255,107,26,0.12)', borderColor: '#FF6B1A',
+        pointBackgroundColor: '#FF6B1A', pointRadius: 5 }]
+    },
+    options: {
+      plugins: { legend: { display: true, position: 'top' } },
+      scales: { r: { suggestedMin: 0, suggestedMax: 100, ticks: { display: false },
+        grid: { color: 'rgba(0,0,0,0.06)' },
+        pointLabels: { font: { size: 12, family: 'DM Sans' }, color: '#4A3728' } } }
+    }
+  });
+
+  hapChart = new Chart(document.getElementById('happinessChart').getContext('2d'), {
+    type: 'line',
+    data: {
+      labels: ['W1','W2','W3','W4','W5','W6','W7','W8'],
+      datasets: [{ label: 'Happiness Points', data: [0,0,0,0,0,0,0,0], tension: 0.4, fill: true,
+        backgroundColor: 'rgba(255,107,26,0.08)', borderColor: '#FF6B1A',
+        pointBackgroundColor: '#FF6B1A', pointRadius: 5 }]
+    },
+    options: {
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { min: 0, grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { color: '#7A6858' } },
+        x: { grid: { display: false }, ticks: { color: '#7A6858' } }
+      }
+    }
+  });
+
+  catChart = new Chart(document.getElementById('categoryChart').getContext('2d'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Physical','Social','Mindfulness','Skills','Purpose','Finance'],
+      datasets: [{ data: [0,0,0,0,0,0],
+        backgroundColor: ['#2D7D46','#D4537A','#1A6B8A','#F5A623','#FF6B1A','#5C3D1E'],
+        borderWidth: 0 }]
+    },
+    options: {
+      plugins: { legend: { position: 'right', labels: { font: { size: 12 }, color: '#4A3728' } } },
+      cutout: '65%'
+    }
+  });
+}
+
+// ── UPDATE EVERYTHING FROM LIVE DATA ──
+function refreshAllStats() {
+  const s = computeStats();
+
+  // Hero score & bar
+  document.getElementById('heroScore').textContent = s.displayScore;
+  document.getElementById('meterBar').style.width = s.displayScore + '%';
+
+  // Hero stats
+  const statVals = document.querySelectorAll('.hero-stat .s-val');
+  if (statVals[0]) statVals[0].textContent = s.daysActive;
+  if (statVals[1]) statVals[1].textContent = s.todayCount;
+  if (statVals[2]) statVals[2].textContent = s.streak;
+  if (statVals[3]) statVals[3].textContent = s.totalPoints;
+
+  // Floating tags
+  const floatTags = document.querySelectorAll('.floating-tag');
+  if (s.streak > 0) {
+    floatTags[0].style.display = 'flex';
+    floatTags[0].innerHTML = '🌿 ' + s.streak + '-day streak active!';
+  } else {
+    floatTags[0].style.display = 'none';
+  }
+  if (s.todayCount > 0) {
+    floatTags[1].style.display = 'flex';
+    floatTags[1].innerHTML = '✨ ' + s.todayCount + ' activities today';
+  } else {
+    floatTags[1].style.display = 'none';
+  }
+
+  // PERMA chart
+  permaChart.data.datasets[0].data = [
+    s.permaScaled['Positive Emotions'] || 0, s.permaScaled['Engagement'] || 0,
+    s.permaScaled['Relationships'] || 0, s.permaScaled['Meaning'] || 0, s.permaScaled['Achievement'] || 0
+  ];
+  permaChart.update();
+
+  // Happiness line chart
+  hapChart.data.labels = s.weekLabels;
+  hapChart.data.datasets[0].data = s.weeklyScores;
+  hapChart.update();
+
+  // Category donut
+  catChart.data.datasets[0].data = [
+    s.catPoints.physical, s.catPoints.social, s.catPoints.mindful,
+    s.catPoints.skill, s.catPoints.purpose, s.catPoints.finance
+  ];
+  catChart.update();
+
+  // Streak count & grid
+  document.getElementById('streakCount').textContent = s.streak;
+  buildStreakGrid(s.last28);
+}
+
+// ── STREAK GRID ──
+function buildStreakGrid(last28) {
+  const grid = document.getElementById('streakGrid');
+  grid.innerHTML = '';
+  const dayLetters = ['S','M','T','W','T','F','S'];
+  last28.forEach(({ key, count, isToday }) => {
+    const d = new Date(key + 'T00:00:00');
+    const cell = document.createElement('div');
+    cell.className = 'streak-cell';
+    cell.textContent = dayLetters[d.getDay()];
+    cell.title = key + ': ' + count + ' activities';
+    if (count >= 3) cell.classList.add('done');
+    else if (count > 0) cell.classList.add('partial');
+    if (isToday) cell.classList.add('today');
+    grid.appendChild(cell);
+  });
+}
+
+// ── QUIZ ──
+let currentStep = 0;
+const answers = {};
+
+function selectOpt(el, step) {
+  el.closest('.quiz-options').querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  answers[step] = el.textContent.trim();
+}
+
+function nextStep(to) {
+  document.getElementById('step' + currentStep).classList.remove('active');
+  document.getElementById('dot' + to).classList.add('done');
+  currentStep = to;
+  if (to < 5) document.getElementById('step' + to).classList.add('active');
+}
+
+function prevStep(to) {
+  document.getElementById('step' + currentStep).classList.remove('active');
+  currentStep = to;
+  document.getElementById('step' + to).classList.add('active');
+}
+
+function generatePlan() {
+  document.getElementById('quizContainer').style.display = 'none';
+  document.getElementById('planResult').classList.add('show');
+  const days = ['MON','TUE','WED','THU','FRI','SAT','SUN'];
+  const plans = [
+    [['🧘','Yoga'],['📖','Read'],['🙏','Gratitude']],
+    [['🌿','Walk'],['📿','Mantra'],['💰','Budget']],
+    [['🤝','Seva'],['🎨','Creative'],['🧠','Meditate']],
+    [['💪','Exercise'],['📚','Learn'],['❤️','Family']],
+    [['🌅','Sunrise'],['✍️','Journal'],['🌱','Garden']],
+    [['🏃','Nature'],['🎵','Satsang'],['🤲','Daan']],
+    [['😌','Reflect'],['📊','Review'],['🌸','Rest']],
+  ];
+  const wrap = document.getElementById('weekPlan');
+  wrap.innerHTML = '';
+  const todayDow = new Date().getDay();
+  days.forEach((d, i) => {
+    const isToday = (i+1) % 7 === todayDow;
+    const dayEl = document.createElement('div');
+    dayEl.className = 'plan-day' + (isToday ? ' today' : '');
+    dayEl.innerHTML = `<div class="plan-day-name">${d}</div><div class="plan-day-tasks">${
+      plans[i].map(t => `<div class="plan-task-dot">${t[0]}</div><div class="plan-task-label">${t[1]}</div>`).join('')
+    }</div>`;
+    wrap.appendChild(dayEl);
+  });
+}
+
+function restartQuiz() {
+  document.getElementById('planResult').classList.remove('show');
+  document.getElementById('quizContainer').style.display = 'block';
+  for (let i = 0; i < 5; i++) {
+    document.getElementById('step'+i).classList.remove('active');
+    if (i > 0) document.getElementById('dot'+i).classList.remove('done');
+  }
+  document.getElementById('step0').classList.add('active');
+  currentStep = 0;
+}
+
+// ── JOURNAL (persisted to localStorage) ──
+const prompts = [
+  "What is one small act of kindness you did this week that went unnoticed? How did it feel?",
+  "Name three things about India / your city that genuinely make you grateful.",
+  "What is one habit you want to build, and what's one small step you took toward it today?",
+  "Who in your life makes you feel most seen and valued? Have you told them lately?",
+  "Describe a moment from this week when you felt fully present. What were you doing?",
+  "What fear is holding you back right now? What would you do if that fear wasn't there?",
+  "Finish this: 'True happiness for me would look like...'"
+];
+let promptIdx = 0;
+
+function newPrompt() {
+  promptIdx = (promptIdx + 1) % prompts.length;
+  document.getElementById('journalPrompt').textContent = '"' + prompts[promptIdx] + '"';
+}
+
+function saveJournal() {
+  const text = document.getElementById('journalText').value.trim();
+  if (!text) { showToast('Please write something first!'); return; }
+  const journalData = JSON.parse(localStorage.getItem('hapinessOS_journal') || '[]');
+  const dateStr = new Date().toLocaleDateString('en-IN', {day:'numeric',month:'short',year:'numeric'});
+  journalData.unshift({ date: dateStr, text, prompt: prompts[promptIdx] });
+  localStorage.setItem('hapinessOS_journal', JSON.stringify(journalData));
+  document.getElementById('journalText').value = '';
+  renderJournalEntries();
+  showToast('📓 Journal entry saved!');
+}
+
+function renderJournalEntries() {
+  const journalData = JSON.parse(localStorage.getItem('hapinessOS_journal') || '[]');
+  const entries = document.getElementById('pastEntries');
+  entries.innerHTML = '';
+  journalData.slice(0, 6).forEach(entry => {
+    const tag = document.createElement('div');
+    tag.style.cssText = 'background:white;border-radius:10px;padding:12px 16px;font-size:13px;color:var(--text-mid);box-shadow:0 2px 10px var(--shadow);cursor:pointer;border-left:3px solid var(--saffron);max-width:220px;transition:transform 0.2s;';
+    tag.onmouseenter = () => tag.style.transform = 'translateY(-2px)';
+    tag.onmouseleave = () => tag.style.transform = 'none';
+    tag.innerHTML = `<strong style="display:block;color:var(--saffron);margin-bottom:4px;">📓 ${entry.date}</strong>${entry.text.substring(0,70)}${entry.text.length > 70 ? '…' : ''}`;
+    entries.appendChild(tag);
+  });
+}
+
+function downloadJournal() { showToast('📄 Export feature coming soon!'); }
+function downloadPlan() { showToast('📄 PDF download coming soon!'); }
+
+// ── LANGUAGE SWITCHER ──
+function setLang(lang) {
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  const msgs = {
+    hi: 'हिन्दी भाषा में स्वागत है! (Coming soon)',
+    ta: 'தமிழ் மொழி விரைவில் வரும்!',
+    te: 'తెలుగు త్వరలో వస్తోంది!',
+    bn: 'বাংলা শীঘ্রই আসছে!',
+    mr: 'मराठी लवकरच येत आहे!',
+    gu: 'ગુજરાતી ટૂંક સમयमाً آвे छे!',
+    en: null
+  };
+  if (msgs[lang]) showToast(msgs[lang]);
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ── NOTIFICATION ──
+function closeNotif() { document.getElementById('notifBanner').classList.remove('show'); }
+setTimeout(() => {
+  if (new Date().getDay() === 0) document.getElementById('notifBanner').classList.add('show');
+}, 3000);
+
+// ── INIT ──
+window.addEventListener('load', () => {
+  assignActivityIds();
+  restoreTodayTicks();
+  initCharts();
+  refreshAllStats();
+  renderJournalEntries();
+});
+</script>
+
+</body>
+</html>
